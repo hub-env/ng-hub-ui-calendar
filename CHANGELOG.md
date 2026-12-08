@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [22.12.1] - 2026-12-08
+
+### Fixed
+
+- **Month titles in the year view take the base font size.** They read `--hub-ref-font-size-md`, a token the design system never defines, so they always fell back to `1rem` and ignored a theme that changes the base size. They now read `--hub-ref-font-size-base`.
+
 ## [22.12.0] - 2026-11-24
 
 ### Added
