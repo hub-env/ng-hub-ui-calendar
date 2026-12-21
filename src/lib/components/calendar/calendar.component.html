@@ -155,6 +155,9 @@
 				</div>
 			}
 		</div>
+		@if (showEmptyState()) {
+			<ng-container *ngTemplateOutlet="emptyOverlay"></ng-container>
+		}
 	</div>
 }
 
@@ -254,6 +257,9 @@
 				</div>
 			}
 		</div>
+		@if (showEmptyState()) {
+			<ng-container *ngTemplateOutlet="emptyOverlay"></ng-container>
+		}
 	</div>
 }
 
@@ -351,6 +357,9 @@
 				</div>
 			</div>
 		</div>
+		@if (showEmptyState()) {
+			<ng-container *ngTemplateOutlet="emptyOverlay"></ng-container>
+		}
 	</div>
 }
 
@@ -420,5 +429,20 @@
 				}
 			</div>
 		}
+		@if (showEmptyState()) {
+			<ng-container *ngTemplateOutlet="emptyOverlay"></ng-container>
+		}
 	</div>
 }
+
+<!--
+	Shared by the four views. The wrapper lets pointer events through so the days and hours
+	under it stay clickable and droppable; only the consumer's own content catches them.
+-->
+<ng-template #emptyOverlay>
+	<div class="hub-calendar__empty-state">
+		<div class="hub-calendar__empty-state-content">
+			<ng-container *ngTemplateOutlet="emptyStateTemplate(); context: emptyStateContext()"></ng-container>
+		</div>
+	</div>
+</ng-template>

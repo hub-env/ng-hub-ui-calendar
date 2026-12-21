@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [22.13.0] - 2026-12-21
+
+### Added
+
+- **Empty-state template.** An `<ng-template emptyStateTpt>` inside `<hub-calendar>` is drawn centred over the view when the visible period has no events, so a consumer can offer an illustration and an action such as "Add event". The context is `{ range: { start, end }, view }`: the first and last date on screen and the current view. It works in the month, week, day and year views and never hides the grid: the layer ignores the pointer and only the template's own content takes it. In the month grid the padding days of the neighbouring months count as visible, so an event on one of them keeps the empty state away. The `compact` calendar does not draw it. `HubCalendarEmptyStateTemplateDirective` and `HubCalendarEmptyStateContext` are exported.
+- **`--hub-calendar-empty-state-bg` and `--hub-calendar-empty-state-padding`** style the box around that content.
+
 ## [22.12.1] - 2026-12-08
 
 ### Fixed

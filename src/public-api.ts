@@ -8,6 +8,8 @@ export { HubCalendarComponent } from './lib/components/calendar/calendar.compone
 
 // Directives
 export { HubCalendarDayCellTemplateDirective } from './lib/directives/day-cell-template.directive';
+export { HubCalendarEmptyStateTemplateDirective } from './lib/directives/empty-state-template.directive';
+export type { HubCalendarEmptyStateContext } from './lib/directives/empty-state-template.directive';
 export { HubCalendarEventTemplateDirective } from './lib/directives/event-template.directive';
 
 // Models

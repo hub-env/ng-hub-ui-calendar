@@ -7,6 +7,7 @@ import { NgModule } from '@angular/core';
 
 import { HubCalendarComponent } from './components/calendar/calendar.component';
 import { HubCalendarDayCellTemplateDirective } from './directives/day-cell-template.directive';
+import { HubCalendarEmptyStateTemplateDirective } from './directives/empty-state-template.directive';
 import { HubCalendarEventTemplateDirective } from './directives/event-template.directive';
 
 /**
@@ -38,7 +39,17 @@ import { HubCalendarEventTemplateDirective } from './directives/event-template.d
  * ```
  */
 @NgModule({
-	imports: [HubCalendarComponent, HubCalendarEventTemplateDirective, HubCalendarDayCellTemplateDirective],
-	exports: [HubCalendarComponent, HubCalendarEventTemplateDirective, HubCalendarDayCellTemplateDirective]
+	imports: [
+		HubCalendarComponent,
+		HubCalendarEventTemplateDirective,
+		HubCalendarDayCellTemplateDirective,
+		HubCalendarEmptyStateTemplateDirective
+	],
+	exports: [
+		HubCalendarComponent,
+		HubCalendarEventTemplateDirective,
+		HubCalendarDayCellTemplateDirective,
+		HubCalendarEmptyStateTemplateDirective
+	]
 })
 export class CalendarModule {}

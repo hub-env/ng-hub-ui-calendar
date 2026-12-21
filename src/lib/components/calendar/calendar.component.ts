@@ -25,6 +25,10 @@ import {
 import { HubOverflowTooltipDirective, HubTooltipDirective, HubTranslationService } from 'ng-hub-ui-utils';
 
 import { HubCalendarDayCellTemplateDirective } from '../../directives/day-cell-template.directive';
+import {
+	HubCalendarEmptyStateContext,
+	HubCalendarEmptyStateTemplateDirective
+} from '../../directives/empty-state-template.directive';
 import { HubCalendarEventTemplateDirective } from '../../directives/event-template.directive';
 import { CALENDAR_I18N } from '../../i18n/calendar-i18n';
 import { CalendarDay, CalendarMonth, CalendarWeek } from '../../models/calendar-day';
@@ -421,6 +425,12 @@ export class HubCalendarComponent<T = any> {
 	 */
 	readonly dayCellTemplate = contentChild(HubCalendarDayCellTemplateDirective, { read: TemplateRef });
 
+	/**
+	 * Custom template drawn over the view when the visible period holds no events.
+	 * Use with [emptyStateTpt] directive.
+	 */
+	readonly emptyStateTemplate = contentChild(HubCalendarEmptyStateTemplateDirective, { read: TemplateRef });
+
 	// =========================================================================
 	// STATE
 	// =========================================================================
@@ -735,6 +745,61 @@ export class HubCalendarComponent<T = any> {
 	 * Current day object for day view.
 	 */
 	readonly currentDay = computed<CalendarDay<T>>(() => this.generateDayView());
+
+	/**
+	 * Context of the empty-state template: the dates on screen and the view they belong to.
+	 * The month grid reports its padding days too, because an event on one of them is visible
+	 * and so means the period is not empty.
+	 */
+	protected readonly emptyStateContext = computed<HubCalendarEmptyStateContext>(() => {
+		const view = this.view();
+		let start: Date;
+		let end: Date;
+
+		switch (view) {
+			case CalendarViewType.WEEK: {
+				const days = this.weekDays();
+				[start, end] = [days[0].date, days[days.length - 1].date];
+				break;
+			}
+			case CalendarViewType.DAY:
+				start = end = this.currentDay().date;
+				break;
+			case CalendarViewType.YEAR: {
+				const months = this.months();
+				const last = months[months.length - 1].date;
+				[start, end] = [months[0].date, new Date(last.getFullYear(), last.getMonth() + 1, 0)];
+				break;
+			}
+			default: {
+				const weeks = this.weeks();
+				[start, end] = [weeks[0].days[0].date, weeks[weeks.length - 1].days[6].date];
+			}
+		}
+
+		return { range: { start, end }, view };
+	});
+
+	/**
+	 * Whether the empty-state template is on screen: one was provided, the calendar is not the
+	 * compact mini-month, and nothing in the visible period has an event. The year view counts
+	 * the same events its month cards do.
+	 */
+	protected readonly showEmptyState = computed(() => {
+		if (!this.emptyStateTemplate() || this.compact()) {
+			return false;
+		}
+		switch (this.view()) {
+			case CalendarViewType.WEEK:
+				return this.weekDays().every((day) => day.events.length === 0);
+			case CalendarViewType.DAY:
+				return this.currentDay().events.length === 0;
+			case CalendarViewType.YEAR:
+				return this.months().every((month) => month.eventCount === 0);
+			default:
+				return this.weeks().every((week) => week.days.every((day) => day.events.length === 0));
+		}
+	});
 
 	/**
 	 * Writes a whole date the way the reader's language writes one.

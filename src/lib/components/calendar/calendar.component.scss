@@ -116,6 +116,10 @@ $hour-height: var(--hub-calendar-hour-height, 60px);
 $event-min-height: var(--hub-calendar-event-min-height, 1.5rem);
 $event-gutter: var(--hub-calendar-event-gutter, 2px);
 
+// Empty state — the consumer's template, drawn over a view with no events
+$empty-state-bg: var(--hub-calendar-empty-state-bg, color-mix(in srgb, #{$bg} 92%, transparent));
+$empty-state-padding: var(--hub-calendar-empty-state-padding, var(--hub-ref-space-4, 1.5rem));
+
 // Compact (mini-month), read only inside `:host(.hub-calendar--compact)`.
 //
 // The defaults are an arithmetic, not a taste: six week rows at 2rem, a weekday header row
@@ -336,6 +340,7 @@ $height: var(--hub-calendar-height, 100%);
 	}
 
 	&__month {
+		position: relative;
 		flex: 1;
 		display: flex;
 		flex-direction: column;
@@ -632,6 +637,7 @@ $height: var(--hub-calendar-height, 100%);
 
 	&__week-view,
 	&__day-view {
+		position: relative;
 		flex: 1;
 		display: flex;
 		flex-direction: column;
@@ -810,9 +816,32 @@ $height: var(--hub-calendar-height, 100%);
 	}
 
 	&__year-view {
+		position: relative;
 		flex: 1;
 		padding: var(--hub-ref-space-3, 1rem);
 		overflow: auto;
+	}
+
+	// Centred over the view it belongs to, which every view declares as the positioned
+	// ancestor. The layer itself ignores the pointer so the days, hours and month cards under
+	// the empty space stay clickable and droppable; the consumer's content takes it back.
+	&__empty-state {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		display: grid;
+		place-items: center;
+		padding: var(--hub-ref-space-3, 1rem);
+		pointer-events: none;
+	}
+
+	&__empty-state-content {
+		max-width: 100%;
+		padding: #{$empty-state-padding};
+		border-radius: #{$border-radius};
+		background: #{$empty-state-bg};
+		text-align: center;
+		pointer-events: auto;
 	}
 
 	&__months-grid {

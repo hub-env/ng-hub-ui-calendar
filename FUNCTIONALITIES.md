@@ -6,23 +6,23 @@ The library ships one component, `hub-calendar`, plus the two structural directi
 
 ## Views and navigation
 
-| Category       | Functionality                                      | Example Covered |
-| :------------- | :------------------------------------------------- | :-------------: |
-| **Views**      | Month grid (`view="month"`)                        |       ✅        |
-|                | Week time grid (`view="week"`)                     |       ✅        |
-|                | Day time grid (`view="day"`)                       |       ✅        |
-|                | Year overview of month cards (`view="year"`)       |       ✅        |
-|                | Year by days: `yearLayout="days"`, dots per day, `dayActivate` |   ❌        |
-|                | Year span from `rangeStart` / `rangeEnd`; days outside it are disabled |   ❌        |
-|                | Two-way `[(view)]` / `viewChange`                  |       ✅        |
-|                | Switcher narrowed by `config.availableViews`       |       ❌        |
-|                | A single available view renders no switcher at all |       ❌        |
-| **Navigation** | Previous / next period buttons                     |       ✅        |
-|                | `Today` shortcut                                   |       ✅        |
-|                | Two-way `[(selectedDate)]` / `selectedDateChange`  |       ✅        |
-|                | `dateChange` emitted on navigation                 |       ✅        |
-|                | Year-view month card drills into that month        |       ❌        |
-|                | `months` signal of typed `CalendarMonth` summaries |       ❌        |
+| Category       | Functionality                                                          | Example Covered |
+| :------------- | :--------------------------------------------------------------------- | :-------------: |
+| **Views**      | Month grid (`view="month"`)                                            |       ✅        |
+|                | Week time grid (`view="week"`)                                         |       ✅        |
+|                | Day time grid (`view="day"`)                                           |       ✅        |
+|                | Year overview of month cards (`view="year"`)                           |       ✅        |
+|                | Year by days: `yearLayout="days"`, dots per day, `dayActivate`         |       ❌        |
+|                | Year span from `rangeStart` / `rangeEnd`; days outside it are disabled |       ❌        |
+|                | Two-way `[(view)]` / `viewChange`                                      |       ✅        |
+|                | Switcher narrowed by `config.availableViews`                           |       ❌        |
+|                | A single available view renders no switcher at all                     |       ❌        |
+| **Navigation** | Previous / next period buttons                                         |       ✅        |
+|                | `Today` shortcut                                                       |       ✅        |
+|                | Two-way `[(selectedDate)]` / `selectedDateChange`                      |       ✅        |
+|                | `dateChange` emitted on navigation                                     |       ✅        |
+|                | Year-view month card drills into that month                            |       ❌        |
+|                | `months` signal of typed `CalendarMonth` summaries                     |       ❌        |
 
 ## Size and layout
 
@@ -106,10 +106,11 @@ through one another. `getTimedEventPlacements(day)` exposes the resulting geomet
 
 ## Templates
 
-| Category      | Functionality                                                | Example Covered |
-| :------------ | :----------------------------------------------------------- | :-------------: |
-| **Templates** | `eventTpt` replaces the event chip (context `{ event }`)     |       ✅        |
-|               | `dayCellTpt` replaces the whole day cell (context `{ day }`) |       ✅        |
+| Category      | Functionality                                                                                 | Example Covered |
+| :------------ | :-------------------------------------------------------------------------------------------- | :-------------: |
+| **Templates** | `eventTpt` replaces the event chip (context `{ event }`)                                      |       ✅        |
+|               | `dayCellTpt` replaces the whole day cell (context `{ day }`)                                  |       ✅        |
+|               | `emptyStateTpt` drawn over the view when the period has no events (context `{ range, view }`) |       ✅        |
 
 ## Configuration
 
