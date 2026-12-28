@@ -356,6 +356,7 @@ export class EventHandlingComponent {
 | `eventClass`              | `string \| Function`                                               | -                                        | CSS class(es) for events                                                                                                                                                                                                                                                     |
 | `weekStartsOn`            | `0-6`                                                              | `config.weekStartsOn`                    | Day week starts on (0=Sunday); overrides `config.weekStartsOn` when set                                                                                                                                                                                                      |
 | `locale`                  | `string`                                                           | `'en'`                                   | Language code for translations                                                                                                                                                                                                                                               |
+| `headingLevel`            | `1 \| 2 \| 3 \| 4 \| 5 \| 6`                                       | -                                        | Heading level announced for the title; the titles inside the views take the next one. Unset, the title is an `h2`                                                                                                                                                            |
 | `variant`                 | `string`                                                           | `'primary'`                              | Semantic accent: `primary` / `secondary` / `success` / `danger` / `warning` / `info` / `neutral` / `light` / `dark`, or any `--hub-sys-color-*` name                                                                                                                         |
 | `height`                  | `number \| string`                                                 | -                                        | Height of the calendar: a number in pixels, any CSS length, or `auto` to grow instead of scrolling. Unset, it fills its container                                                                                                                                            |
 | `compact`                 | `boolean`                                                          | `false`                                  | Mini-month: no toolbar, locale initials as weekday headers, a dot instead of chips, the whole month in about 250px                                                                                                                                                           |
@@ -543,6 +544,14 @@ bootstrapApplication(App, {
 An instance that says otherwise still wins, and axes you do not name keep their built-in defaults.
 Nothing has to be bootstrapped for the library to work: `HUB_CALENDAR_CONFIG` falls back to those
 defaults on its own.
+
+The same call sets the heading level of every calendar title. Use one more than the heading the
+calendars sit under, or `[headingLevel]` on a single one. It changes what a screen reader announces,
+never how the title looks, and the caption of a `compact` calendar is never a heading:
+
+```ts
+provideHubCalendar({ headingLevel: 3 });
+```
 
 > `provideHubCalendar()` is application-wide **presentation**; the `config` input is one calendar's
 > **behaviour** — which views its switcher offers, where its hour ruler starts, whether it draws week

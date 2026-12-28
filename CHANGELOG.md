@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [22.14.0] - 2026-12-27
+
+### Added
+
+- **`headingLevel` sets the level of the calendar title.** It was always an `h2`, so a calendar inside a deeper section broke the heading order of the page. The input takes 1 to 6; the day title and the month titles of `yearLayout="days"` take the next level. It only changes what assistive technology announces, never how the titles look. `provideHubCalendar({ headingLevel })` sets it for the whole application. Left unset, nothing changes.
+
+### Changed
+
+- **The caption of a `compact` calendar is no longer a heading.** A mini-month is a small picker, not a section of the page. It looks the same and its changes are still announced. A test that looks for it by its heading role has to look for the text.
+
 ## [22.13.0] - 2026-12-21
 
 ### Added

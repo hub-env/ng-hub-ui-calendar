@@ -143,6 +143,7 @@ through one another. `getTimedEventPlacements(day)` exposes the resulting geomet
 |                | It reaches every clock at once, ruler included                                  |       ✅        |
 | **Global**     | `provideHubCalendar()` / `HUB_CALENDAR_CONFIG` for application-wide defaults    |       ❌        |
 |                | Resolution order: instance input → global config → built-in default             |       ❌        |
+|                | `headingLevel` — level of the calendar title, per instance or for the whole app |       ❌        |
 | **Stability**  | Every default is what the calendar drew before the axes existed                 |       ✅        |
 
 The formats example drives `displayFormat`, `slotLabelFormat`, `weekdayFormat`, `monthFormat` and

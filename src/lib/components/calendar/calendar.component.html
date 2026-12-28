@@ -24,7 +24,15 @@
 		</div>
 	}
 
-	<h2 class="hub-calendar__title" aria-live="polite">{{ headerTitle() }}</h2>
+	<!-- Compact captions a small picker, not a section of the page, so there it is no heading.
+	     aria-live sits inside because an ARIA attribute on the h2 would cancel role="presentation". -->
+	<h2
+		class="hub-calendar__title"
+		[attr.role]="compact() ? 'presentation' : null"
+		[attr.aria-level]="compact() ? null : _titleLevel()"
+	>
+		<span aria-live="polite">{{ headerTitle() }}</span>
+	</h2>
 
 	@if (showViewSwitcher()) {
 		<div class="hub-calendar__views hub-calendar__btn-group">
@@ -267,7 +275,7 @@
 @if (view() === 'day') {
 	<div class="hub-calendar__day-view">
 		<div class="hub-calendar__day-view-header">
-			<h3>{{ currentDayLabel() }}</h3>
+			<h3 [attr.aria-level]="_viewTitleLevel()">{{ currentDayLabel() }}</h3>
 		</div>
 		<div class="hub-calendar__all-day">
 			<div class="hub-calendar__all-day-label">{{ allDayLabel() }}</div>
@@ -373,7 +381,9 @@
 						class="hub-calendar__year-month"
 						[attr.aria-label]="grid.month.name + ' ' + grid.month.date.getFullYear()"
 					>
-						<h3 class="hub-calendar__year-month-title">{{ getMonthCardLabel(grid.month) }}</h3>
+						<h3 class="hub-calendar__year-month-title" [attr.aria-level]="_viewTitleLevel()">
+							{{ getMonthCardLabel(grid.month) }}
+						</h3>
 						<div class="hub-calendar__year-weekdays" aria-hidden="true">
 							@for (label of weekdayInitials(); track $index) {
 								<span>{{ label }}</span>

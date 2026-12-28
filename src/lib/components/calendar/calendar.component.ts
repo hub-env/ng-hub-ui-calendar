@@ -35,7 +35,7 @@ import { CalendarDay, CalendarMonth, CalendarWeek } from '../../models/calendar-
 import { CalendarEvent, CalendarEventPlacement } from '../../models/calendar-event';
 import { HubCalendarDateFormat, resolveCalendarHour12 } from '../../models/calendar-format';
 import { CalendarConfig, CalendarViewType, DEFAULT_CALENDAR_CONFIG } from '../../models/calendar-view';
-import { HUB_CALENDAR_CONFIG } from '../../services/calendar-config';
+import { HUB_CALENDAR_CONFIG, HubCalendarHeadingLevel } from '../../services/calendar-config';
 
 /**
  * Main calendar component supporting month, week, day, and year views.
@@ -219,6 +219,15 @@ export class HubCalendarComponent<T = any> {
 	 * @default 'en'
 	 */
 	readonly locale = input<string>('en');
+
+	/**
+	 * Heading level announced for the calendar title; the day and month titles inside the views
+	 * take the next one. Set it to one more than the heading the calendar sits under. It only
+	 * changes what assistive technology reads, never how the titles look. The caption of a
+	 * `compact` calendar is not a heading at any level.
+	 * @default undefined (falls back to `provideHubCalendar()`, and then to the title's own `h2`)
+	 */
+	readonly headingLevel = input<HubCalendarHeadingLevel | undefined>(undefined);
 
 	// ---- Formats -----------------------------------------------------------
 	// The vocabulary is the datepicker's, deliberately: `ng-hub-ui-forms` already solved this
@@ -466,6 +475,15 @@ export class HubCalendarComponent<T = any> {
 	protected readonly firstDayOfWeek = computed<0 | 1 | 2 | 3 | 4 | 5 | 6>(
 		() => this.weekStartsOn() ?? this.mergedConfig().weekStartsOn
 	);
+
+	/** `aria-level` of the title, or `null` to leave the native level alone. */
+	protected readonly _titleLevel = computed(() => this.headingLevel() ?? this.globalConfig.headingLevel ?? null);
+
+	/** `aria-level` of the titles inside the views, one below the calendar title. */
+	protected readonly _viewTitleLevel = computed(() => {
+		const level = this._titleLevel();
+		return level === null ? null : Math.min(level + 1, 6);
+	});
 
 	// ---- Resolved formats --------------------------------------------------
 	// Instance input, else the application-wide config, else the built-in default — the same

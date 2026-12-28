@@ -1,6 +1,9 @@
 import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 import { defaultHubCalendarFormats, HubCalendarFormats } from '../models/calendar-format';
 
+/** Heading level announced by assistive technology, from `h1` to `h6`. */
+export type HubCalendarHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+
 /**
  * Application-wide defaults for `ng-hub-ui-calendar`.
  *
@@ -12,6 +15,9 @@ import { defaultHubCalendarFormats, HubCalendarFormats } from '../models/calenda
 export interface HubCalendarConfig {
 	/** Global date and time presentation formats. */
 	formats: HubCalendarFormats;
+
+	/** Level of the calendar title. Unset, the title is announced as the `h2` it is. */
+	headingLevel?: HubCalendarHeadingLevel;
 }
 
 /** Configuration used when {@link provideHubCalendar} is not called. */
@@ -64,4 +70,5 @@ export function provideHubCalendar(config?: HubCalendarConfigOverride): Environm
 /** A {@link HubCalendarConfig} with every section and every field optional. */
 export interface HubCalendarConfigOverride {
 	formats?: Partial<HubCalendarFormats>;
+	headingLevel?: HubCalendarHeadingLevel;
 }

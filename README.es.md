@@ -348,6 +348,7 @@ export class EventHandlingComponent {
 | `eventClass`              | `string \| Function`                                               | -                                        | Clase(s) CSS para eventos                                                                                                                                                                                                                                             |
 | `weekStartsOn`            | `0-6`                                                              | `config.weekStartsOn`                    | Día en que comienza la semana (0=Domingo); prevalece sobre `config.weekStartsOn` cuando se indica                                                                                                                                                                     |
 | `locale`                  | `string`                                                           | `'en'`                                   | Código de idioma para traducciones                                                                                                                                                                                                                                    |
+| `headingLevel`            | `1 \| 2 \| 3 \| 4 \| 5 \| 6`                                       | -                                        | Nivel de título que se anuncia para la cabecera; los títulos de dentro de las vistas toman el siguiente. Sin definir, la cabecera es un `h2`                                                                                                                          |
 | `variant`                 | `string`                                                           | `'primary'`                              | Acento semántico: `primary` / `secondary` / `success` / `danger` / `warning` / `info` / `neutral` / `light` / `dark`, o cualquier nombre `--hub-sys-color-*`                                                                                                          |
 | `height`                  | `number \| string`                                                 | -                                        | Alto del calendario: un número en píxeles, cualquier longitud CSS o `auto` para crecer en lugar de desplazarse. Sin valor, ocupa su contenedor                                                                                                                        |
 | `compact`                 | `boolean`                                                          | `false`                                  | Mini-mes: sin barra de herramientas, iniciales del idioma como cabeceras, un punto en vez de chips, el mes entero en unos 250px                                                                                                                                       |
@@ -532,6 +533,14 @@ bootstrapApplication(App, {
 Una instancia que diga otra cosa sigue prevaleciendo, y los ejes que no nombres conservan sus
 valores internos. No hay que arrancar nada para que la librería funcione: `HUB_CALENDAR_CONFIG` cae
 a esos valores por su cuenta.
+
+La misma llamada fija el nivel de título de todos los calendarios. Usa uno más que el del título bajo
+el que van, o `[headingLevel]` en uno concreto. Cambia lo que anuncia el lector de pantalla, nunca el
+aspecto, y el mes de un calendario `compact` no es un encabezado en ningún caso:
+
+```ts
+provideHubCalendar({ headingLevel: 3 });
+```
 
 > `provideHubCalendar()` es **presentación** para toda la aplicación; la entrada `config` es el
 > **comportamiento** de un calendario —qué vistas ofrece su conmutador, dónde empieza su regla de
